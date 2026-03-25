@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Catalogue de Mangas</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for manga in mangas %}
+    <div class="card" style="width: 250px; text-align: center;">
+        {% if manga.cover_url %}
+        <img src="{{ manga.cover_url }}" alt="{{ manga.title }}" style="max-width: 100%; height: auto;">
+        {% endif %}
+        <h3>{{ manga.title }}</h3>
+        <p>Prix : {{ "%.2f"|format(manga.price) }} €</p>
+        <p>Stock : {{ manga.stock }}</p>
+        <a href="{{ url_for('manga_details', manga_id=manga.id) }}" class="btn">Voir détails</a>
+        {% if current_user.is_authenticated %}
+            <br><br>
+            <a href="{{ url_for('add_to_cart', manga_id=manga.id) }}" class="btn btn-success">Partier</a>
+            <a href="{{ url_for('add_to_wishlist', manga_id=manga.id) }}" class="btn">Wishlist</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>Aucun manga disponible pour le moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="display: flex; gap: 20px;">
+    {% if manga.cover_url %}
+    <div style="flex: 0 0 300px;">
+        <img src="{{ manga.cover_url }}" alt="{{ manga.title }}" style="width: 100%; border-radius: 5px;">
+    </div>
+    {% endif %}
+    <div style="flex: 1;">
+        <h2>{{ manga.title }}</h2>
+        <h4>Auteur : {{ manga.author.name if manga.author else 'Inconnu' }}</h4>
+        <p style="font-size: 1.2em; color: #28a745;"><strong>Prix : {{ "%.2f"|format(manga.price) }} €</strong></p>
+        <p><strong>Stock :</strong> {{ manga.stock }}</p>
+        <hr>
+        <p>{{ manga.description }}</p>
+        
+        <br>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('add_to_cart', manga_id=manga.id) }}" class="btn btn-success" style="padding: 10px 20px; font-size: 1.1em;">Ajouter au Panier</a>
+            <a href="{{ url_for('add_to_wishlist', manga_id=manga.id) }}" class="btn" style="padding: 10px 20px; font-size: 1.1em;">Ajouter à la Wishlist</a>
+        {% else %}
+            <p><a href="{{ url_for('login') }}">Connectez-vous</a> pour ajouter au panier ou à la wishlist.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
